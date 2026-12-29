@@ -43,7 +43,7 @@ export default function SmoothScroll() {
       if (!(clickedElement instanceof Element)) return;
 
       const link = clickedElement.closest<HTMLAnchorElement>(
-        ".portfolio-nav a, .mobile-navigation a"
+        ".portfolio-nav a, .mobile-navigation a, .hero__actions a.hero__primary, .hero__actions a.hero__secondary"
       );
 
       if (!link || link.hasAttribute("download") || link.target) return;
