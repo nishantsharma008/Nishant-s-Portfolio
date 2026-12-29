@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import SmoothScroll from "./components/SmoothScroll";
+import ScrollProgress from "./components/ScrollProgress";
+import MagneticCursor from "./components/MagneticCursor";
+import SectionReveal from "./components/SectionReveal";
+
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,22 +18,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// ✅✅✅ UPDATED METADATA - THIS IS WHAT CHANGES ✅✅✅
 export const metadata: Metadata = {
-  // 👇 YOUR CUSTOM TITLE (was "Create Next App")
   title: "Nishant's Portfolio",
-  
-  // 👇 YOUR CUSTOM DESCRIPTION
   description: "Full-stack Developer Portfolio | Analytics & Data Enthusiast",
-  
-  // 👇 ICON CONFIGURATION (points to your favicon.png)
   icons: {
-  icon: '/favicon.png?v=2',     // ← ADD ?v=2
-  shortcut: '/favicon.png?v=2',
-  apple: '/favicon.png?v=2',
-},
-  
-  // 👇 SOCIAL SHARING CONFIGURATION
+    icon: "/favicon.png?v=2",
+    shortcut: "/favicon.png?v=2",
+    apple: "/favicon.png?v=2",
+  },
   openGraph: {
     title: "Nishant's Portfolio",
     description: "Welcome to my developer portfolio",
@@ -44,16 +42,12 @@ export const metadata: Metadata = {
       },
     ],
   },
-  
-  // 👇 TWITTER CARD CONFIGURATION
   twitter: {
     card: "summary_large_image",
     title: "Nishant's Portfolio",
     description: "Developer Portfolio",
     images: ["/opengraph-image.png"],
   },
-  
-  // 👇 OTHER USEFUL METADATA
   keywords: ["portfolio", "developer", "full-stack", "react", "nextjs"],
   authors: [{ name: "Nishant" }],
   creator: "Nishant",
@@ -67,9 +61,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SmoothScroll />
+        <ScrollProgress />
+        <MagneticCursor />
+        <SectionReveal />
+        {children}
+        
+      </body>
     </html>
   );
 }
