@@ -96,11 +96,11 @@ export default function SmoothScroll() {
 
     updateScrolling();
     motionPreference.addEventListener("change", updateScrolling);
-    document.addEventListener("click", handleNavigationClick);
+    document.addEventListener("click", handleNavigationClick, true);
 
     return () => {
       motionPreference.removeEventListener("change", updateScrolling);
-      document.removeEventListener("click", handleNavigationClick);
+      document.removeEventListener("click", handleNavigationClick, true);
       lenis?.destroy();
     };
   }, []);
