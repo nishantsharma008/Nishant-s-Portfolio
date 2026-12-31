@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 
 import {
   FaHtml5,
@@ -21,6 +22,49 @@ import { OtherSkills, SkillsQuote } from "./SkillsExtras";
 import ScrollToExplore from "../ScrollToExplore";
 
 export default function SkillsSection() {
+  useEffect(() => {
+    const section = document.getElementById("skills");
+    if (!section || !("IntersectionObserver" in window)) return;
+
+    const radars = Array.from(
+      section.querySelectorAll<SVGSVGElement>(
+        'svg[viewBox="-92 -54 398 388"], svg[viewBox="-108 -61 475 403"]'
+      )
+    );
+    const visible = new Set<SVGSVGElement>();
+
+    const syncAnimations = () => {
+      radars.forEach((radar) => {
+        if (visible.has(radar) && !document.hidden) {
+          radar.unpauseAnimations();
+        } else {
+          radar.pauseAnimations();
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const radar = entry.target as SVGSVGElement;
+          if (entry.isIntersecting) visible.add(radar);
+          else visible.delete(radar);
+        });
+        syncAnimations();
+      },
+      { rootMargin: "150px 0px" }
+    );
+
+    syncAnimations();
+    radars.forEach((radar) => observer.observe(radar));
+    document.addEventListener("visibilitychange", syncAnimations);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncAnimations);
+      radars.forEach((radar) => radar.unpauseAnimations());
+    };
+  }, []);
 
   return (
     <section id="skills" className="relative max-w-6xl mx-auto px-6 py-24 z-10 scroll-animate">
