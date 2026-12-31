@@ -150,7 +150,7 @@ export default function SkillsSection() {
                         </feMerge>
                       </filter>
     
-                      <filter id="intenseGlowMobile" x="-100%" y="-100%" width="300%" height="300%">
+                      <filter id="intenseGlowMobile" x="-80%" y="-80%" width="260%" height="260%">
                         <feGaussianBlur stdDeviation="9" result="blur" />
                         <feComponentTransfer in="blur" result="boost">
                           <feFuncA type="linear" slope="1.7" />
