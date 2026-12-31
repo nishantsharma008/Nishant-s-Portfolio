@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import SmoothScroll from "./components/SmoothScroll";
 import ScrollProgress from "./components/ScrollProgress";
 import MagneticCursor from "./components/MagneticCursor";
-import SectionReveal from "./components/SectionReveal";
+import CinematicScroll from "./components/CinematicScroll";
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -68,7 +68,7 @@ export default function RootLayout({
         <SmoothScroll />
         <ScrollProgress />
         <MagneticCursor />
-        <SectionReveal />
+        <CinematicScroll />
         {children}
         
       </body>

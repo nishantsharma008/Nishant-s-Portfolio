@@ -119,7 +119,7 @@ export default function ResearchSection() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)] lg:gap-12">
             {/* Paper details */}
             <div className="min-w-0">
-              <div className="mb-7 flex flex-wrap items-center gap-3">
+              <div className="research-paper-badges mb-7 flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-cyan-200">
                   <HiOutlineDocumentText
                     className="text-base"

@@ -11121,3 +11121,40 @@ html.lenis {
     font-size: 0.6875rem !important;
   }
 }
+/* Mobile polish and scrolling performance */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(1.9rem, 9vw, 2.55rem);
+    white-space: nowrap;
+    line-height: 1.12;
+  }
+
+  #research .research-paper-badges {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  #research .research-paper-badges > span {
+    white-space: nowrap;
+    gap: 0.3rem;
+    padding-inline: 0.55rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Keep the glass look while reducing fixed-navigation blur on mobile. */
+@media (max-width: 767px) {
+  .portfolio-nav,
+  .mobile-navigation__bar {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .quote-card-shell .quote-card-icon {
+    border-radius: 50%;
+    color: #f5d0fe;
+    background: linear-gradient(135deg, #292047, #111827);
+    box-shadow: 0 0 20px rgba(192, 132, 252, 0.2);
+  }
+}

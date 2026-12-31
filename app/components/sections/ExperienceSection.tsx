@@ -1,5 +1,7 @@
 "use client";
 
+
+import { Code2 as QuoteSparkles } from "lucide-react";
 import ScrollToExplore from "../ScrollToExplore";
 import { FaUsers } from "react-icons/fa";
 import {
@@ -203,7 +205,7 @@ export default function ExperienceSection() {
                   I believe in consistency, curiosity, and continuous improvement.
                 </p>
                 <div className="quote-card-icon mt-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-fuchsia-300/40 bg-[#0b1220]/70 text-fuchsia-200 shadow-[0_0_28px_rgba(192,132,252,0.26)]">
-                  <HiOutlineCodeBracket className="text-lg" />
+                  <QuoteSparkles className="text-xl" aria-hidden="true" />
                 </div>
               </div>
             </div>
