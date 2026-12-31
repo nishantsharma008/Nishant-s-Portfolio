@@ -150,7 +150,7 @@ export default function SkillsSection() {
                         </feMerge>
                       </filter>
     
-                      <filter id="intenseGlowMobile" x="-80%" y="-80%" width="260%" height="260%">
+                      <filter id="intenseGlowMobile" x="-100%" y="-100%" width="300%" height="300%">
                         <feGaussianBlur stdDeviation="9" result="blur" />
                         <feComponentTransfer in="blur" result="boost">
                           <feFuncA type="linear" slope="1.7" />
@@ -198,7 +198,7 @@ export default function SkillsSection() {
                       strokeWidth="4.2"
                       strokeLinejoin="round"
                       className="hud-data-polygon"
-                      style={{ filter: 'drop-shadow(0 0 30px rgba(6, 182, 212, 0.9)) url(#hudGlowMobile)' }}
+                      style={{ filter: 'drop-shadow(0 0 30px rgba(6, 182, 212, 0.9))' }}
                     >
                       <animate
                         attributeName="points"
